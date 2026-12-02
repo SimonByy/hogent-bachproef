@@ -42,48 +42,54 @@ Het doel van dit onderzoek is opgedeeld in drie delen: (1) een gewogen vergelijk
 \section{Literatuurstudie}%
 \label{sec:literatuurstudie}
 
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+\subsection{Productinformatie en leveranciersdata}
 
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+\textcite{Battistello2021} stellen vast dat academisch onderzoek naar PIM-systemen tot op heden beperkt is. In de studie identificeren ze achttien uitdagingen in de scopingfase van een PIM-implementatie en tonen ze aan dat het verzamelen en verrijken van productdata vaak een grotere uitdaging vormt dan de technische integratie. \textcite{SchmuckGeorgescu2025} bevestigen dit beeld bij een middelgroot bedrijf, waar het onderhoud van masterdata sporadisch en manueel gebeurt en daardoor omslachtig en foutgevoelig is. In de inkoop wordt het onderhoud van masterdata en productinformatie bovendien als een taak met een hoog automatiseringspotentieel beschouwd, al botst automatisering daar ook op barrières, onder meer aan de kant van de leveranciers \autocite{Flechsig2022}.
 
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+\subsection{De kost van manuele data-invoer}
 
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
+Volgens \textcite{FreyOsborne2017} hebben data-invoerders een kans van 0,99 dat hun taken geautomatiseerd kunnen worden. Die automatisering heeft in België een duidelijke economische waarde: met €48,2 per gewerkt uur behoort de Belgische loonkost tot de hoogste van de Europese Unie, waar het gemiddelde €33,5 bedraagt \autocite{Eurostat2025}. Uit een bevraging van 248 kmo's blijkt dat automatisering van administratieve processen de personeelskosten kan verlagen, op voorwaarde dat het management het project ondersteunt \autocite{PyplaczZukovskis2023}. Tijdswinst betekent daarbij niet automatisch minder personeel: de vrijgekomen capaciteit kan ingezet worden voor taken met meer toegevoegde waarde.
 
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
+\subsection{Bestaande oplossingen}
 
-% Voor literatuurverwijzingen zijn er twee belangrijke commando's:
-% \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
-%   geen onderdeel is van de zin.
-% \textcite{KEY} => Auteur (jaartal)  Gebruik dit als de auteursnaam wel een
-%   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
-%   ...'')
+Automatisering evolueert van regelgebaseerde procesautomatisering (RPA), waarbij vaste regels het werk overnemen, naar intelligente automatisering, waarbij AI-technieken ook minder gestructureerde input kunnen verwerken \autocite{Ng2021}. Beide benaderingen zijn terug te vinden in de markt voor PIM-oplossingen, die in 2026 voor het eerst in een Gartner Magic Quadrant werd opgenomen met onder meer Akeneo, Pimcore, Salsify en Stibo Systems \autocite{Gartner2026}. Akeneo biedt met Supplier Data Manager een portaal waarin leveranciers bestanden opladen en AI de kolommen voorstelt voor mapping en classificatie, waarna een medewerker de data controleert \autocite{AkeneoSDM}. Salsify valideert aangeleverde leveranciersdata automatisch tegen het eigen schema en de validatieregels van de retailer \autocite{SalsifySXM}. Pimcore biedt met de open-source Data Importer een regelgebaseerd alternatief, waarbij de mapping per bron eenmalig manueel wordt ingesteld \autocite{PimcoreDataImporter}. De beloofde tijdswinsten van deze systemen zijn afkomstig van de leveranciers zelf en worden in dit onderzoek daarom onafhankelijk gemeten.
 
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
+\subsection{AI-mapping en menselijke controle}
+
+Generatieve taalmodellen worden ingezet om kolommen uit verschillende tabellen automatisch aan elkaar te koppelen (schema matching), en blijken daar de resultaten te verbeteren \autocite{Zhang2025}. Bij het automatisch extraheren van productattributen voor e-commerce blijven de resultaten echter wisselend, met een F1-score van 0,49 op Amazon-data \autocite{BalachandranMasum2025}. Bovendien evolueren taalmodellen sneller dan het wetenschappelijk onderzoek erover: de modellen die in studies getest worden, zijn bij publicatie vaak al opgevolgd. Gepubliceerde scores zeggen daarom weinig over de systemen die vandaag op de markt zijn, wat een eigen meting in de context van FFC noodzakelijk maakt. Ook bij recente taalmodellen blijft validatie van gegenereerde tabeldata nodig, waarbij de methodes variëren van automatische controles tot interactieve menselijke beoordeling \autocite{Sachdeva2026}. Die menselijke controle heeft wel een valkuil: gebruikers vertrouwen AI-output vaak te snel en controleren hem onvoldoende, een fenomeen dat automation bias wordt genoemd \autocite{Wingerter2025}.
+
+Uit deze literatuur blijkt dat er wel systemen bestaan om leveranciersdata te automatiseren, maar dat onafhankelijk onderzoek ontbreekt naar welk type systeem het best werkt voor een middelgrote retailer die het grootste deel van zijn productdata als verschillende Excel-bestanden ontvangt. Dit onderzoek vult die vraag in voor de concrete situatie van FFC.
 
 %---------- Methodologie ------------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
+Het onderzoek combineert een vergelijkende studie met een proof of concept en verloopt in zes fasen.
 
-Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+\paragraph{Fase 1 -- Analyse van de huidige situatie [2 weken]}
+Via opvolggesprekken met de co-promotor wordt het huidige invoerproces in kaart gebracht. Er wordt een nulmeting uitgevoerd van de verwerkingstijd per product, apart voor gewone en technische producten. Daarnaast worden de leveranciersbestanden (onder meer van Bioracer, Craft en Gobik) geanalyseerd op structuur, kolomnamen en terugkerende knelpunten. \emph{Deliverable:} procesbeschrijving en nulmeting.
 
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+\paragraph{Fase 2 -- Longlist en shortlist [1 week]}
+Op basis van \textcite{Gartner2026} en documentatie van leveranciers wordt een longlist van bestaande systemen opgesteld. Met knock-outcriteria, zoals de beschikbaarheid van een testversie, de ondersteuning van Excel-import en de koppelbaarheid met Vendit en Magento, wordt die teruggebracht tot een shortlist van drie à vier systemen. \emph{Deliverable:} gemotiveerde shortlist.
 
-Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
+\paragraph{Fase 3 -- Criteria en weging [1 week]}
+Samen met FFC worden evaluatiecriteria opgesteld en gewogen, gebaseerd op de categorieën van \textcite{JadhavSonar2009}, zoals functionaliteit, gebruiksvriendelijkheid, kost en ondersteuning door de leverancier. De gewichten worden bepaald met de gewogen scoremethode. \emph{Deliverable:} gewogen criteriamatrix.
 
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
+\paragraph{Fase 4 -- Vergelijking [2 weken]}
+Elk systeem op de shortlist wordt gescoord op de criteria, onder meer via een korte test met dezelfde leveranciersbestanden. \emph{Deliverable:} scoretabel en gemotiveerde keuze.
 
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+\paragraph{Fase 5 -- Proof of concept [4 weken]}
+Het best scorende systeem wordt geïnstalleerd in een afgeschermde testomgeving [bv.\ met Docker], zodat de productiesystemen van FFC niet geraakt worden. Echte leveranciersbestanden worden ingelezen en gemapt, waarna een medewerker de resultaten controleert. De opzet volgt de demonstratie- en evaluatiestappen van de design science-methodologie \autocite{Peffers2007}. \emph{Deliverable:} werkende testopstelling.
+
+\paragraph{Fase 6 -- Evaluatie [2 weken]}
+De verwerkingstijd per product zal gemeten worden, de hoeveelheid correct gemapte velden, het aantal manuele correcties en de tijd die nodig is voor menselijke controle, telkens apart voor gewone en technische producten. Om automation bias \autocite{Wingerter2025} na te gaan, wordt ook bijgehouden hoeveel foutieve mappings de medewerker bij de controle over het hoofd ziet. Deze resultaten worden vergeleken met de nulmeting en omgerekend naar een kosten-batenberekening. \emph{Deliverable:} resultaten en aanbeveling voor FFC.
 
 %---------- Verwachte resultaten ----------------------------------------------
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
 
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
+Verwacht wordt dat een systeem met AI-ondersteunde mapping de verwerkingstijd per product het sterkst verlaagt, vooral bij nieuwe of wisselende leveranciersformaten. Op basis van de literatuur wordt ook verwacht dat menselijke controle nodig blijft, zeker bij technische producten met veel specifieke velden. Bij leveranciers die telkens hetzelfde formaat aanleveren, zou een regelgebaseerde mapping een vergelijkbare tijdswinst kunnen opleveren tegen een lagere kost.
 
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
+De resultaten zullen worden voorgesteld in een staafdiagram met op de x-as de werkwijzen (manueel, systeem A, systeem B, systeem C) en op de y-as de gemiddelde verwerkingstijd per product in minuten, opgesplitst in gewone en technische producten.
 
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
-
+Voor FFC levert dit onderzoek een onderbouwde keuze op vóór een eventuele aankoop, gebaseerd op metingen met hun eigen leveranciersbestanden in plaats van op beloftes van leveranciers. De vrijgekomen tijd van het administratieve team kan ingezet worden voor taken met meer toegevoegde waarde, en nieuwe producten kunnen sneller online komen.
